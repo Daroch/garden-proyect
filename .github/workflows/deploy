@@ -1,0 +1,60 @@
+# Nombre del workflow, aparecerá en la pestaña "Actions" de tu repo en GitHub
+name: Deploy to Production Server
+
+# --- Disparador (Trigger) ---
+# Esto le dice a GitHub cuándo debe ejecutar este workflow.
+on:
+  push:
+    branches:
+      - main # Se ejecutará solo cuando haya un push a la rama 'main'
+
+# --- Trabajos (Jobs) ---
+# Un workflow puede tener uno o más trabajos que se ejecutan en paralelo o secuencia.
+jobs:
+  deploy:
+    # Nombre del trabajo
+    name: Deploy to OCI Server
+
+    # El tipo de máquina virtual que GitHub proporcionará para ejecutar los pasos
+    runs-on: ubuntu-latest
+
+    # --- Pasos (Steps) ---
+    # La secuencia de acciones que se ejecutarán.
+    steps:
+      # Paso 1: Obtener el código
+      # Esta acción estándar de GitHub clona tu repositorio en la máquina virtual.
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Paso 2: Ejecutar el despliegue en el servidor remoto vía SSH
+      # Esta acción popular se encarga de la conexión SSH y de ejecutar comandos.
+      - name: Trigger Redeploy on Server
+        uses: appleboy/ssh-action@master
+        with:
+          # --- Credenciales Seguras ---
+          # Estas son las variables que debes configurar en los "Secrets" de tu repositorio.
+          # NUNCA escribas los valores directamente aquí.
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+
+          # --- Script a Ejecutar ---
+          # Los comandos que se ejecutarán en tu servidor de Oracle una vez conectado.
+          script: |
+            set -e  # Hace que el script falle inmediatamente si un comando falla
+            echo "------ Iniciando despliegue desde GitHub Actions ------"
+
+            # Navega al directorio de tu proyecto en el servidor
+            cd /home/ubuntu/garden-project
+
+            echo ">>> Obteniendo últimos cambios de la rama main..."
+            git pull origin main
+
+            echo ">>> Reconstruyendo y reiniciando servicios con Docker Compose..."
+            docker compose up -d --build
+
+            echo ">>> Limpiando imágenes de Docker antiguas para ahorrar espacio..."
+            docker image prune -f
+
+            echo "------ Despliegue completado con éxito ------"

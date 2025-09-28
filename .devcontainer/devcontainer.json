@@ -1,0 +1,46 @@
+{
+  // Un nombre descriptivo para tu entorno
+  "name": "Garden Project Dev Container",
+
+  // Apunta a tu archivo docker-compose principal en la raíz del proyecto
+  "dockerComposeFile": ["../docker-compose.yml"],
+
+  // El servicio específico de docker-compose al que VS Code se "adjuntará".
+  // Nos conectaremos al backend para poder depurar la API.
+  "service": "backend",
+// .devcontainer/devcontainer.json
+
+{
+  "name": "Garden Project Dev Container",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "backend",
+
+  // --- LA LÍNEA CORREGIDA ---
+  // Apunta a la carpeta donde Dev Containers monta TODO tu proyecto.
+  "workspaceFolder": "/workspaces/garden-proyect",
+  
+
+  // --- Personalización de VS Code ---
+  "customizations": {
+    "vscode": {
+      // Lista de extensiones que se instalarán automáticamente DENTRO del contenedor
+      "extensions": [
+        "ms-python.python", // Soporte oficial de Python
+        "ms-python.vscode-pylance", // Autocompletado y análisis de código avanzado
+        "charliermarsh.ruff" // Linter y formateador de código ultra rápido
+      ]
+    }
+  },
+
+  // --- Comandos Post-Creación ---
+  // Un comando que se ejecuta una sola vez después de que el contenedor se crea por primera vez.
+  // Útil para instalar dependencias iniciales.
+  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt pymysql",
+
+  // --- Redirección de Puertos ---
+  // Mapea puertos del contenedor a tu máquina local para un acceso fácil.
+  // Podrás acceder a la API directamente en http://localhost:8000
+  "forwardPorts": [8000]
+}

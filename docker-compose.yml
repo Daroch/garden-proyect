@@ -1,0 +1,28 @@
+services:
+  # Servicio del Backend FastAPI
+  backend:
+    build: ./api # <-- CORREGIDO: apunta a la carpeta "api"
+    container_name: garden-api
+    restart: unless-stopped
+    env_file: ./api/.env # <-- CORREGIDO: busca el .env en la carpeta "api"
+
+    # Mantenemos el comando de diagnostico para verificar que las variables llegan
+    #command: ["/bin/sh", "-c", "echo \"El dialecto que ve el contenedor es ->$$DB_DIALECT<-\" && sleep 3600"]
+
+    networks:
+      - red_datos
+      - red_nginx
+
+  # Servicio del Frontend React
+  frontend:
+    build: ./app # <-- CORREGIDO: apunta a la carpeta "app"
+    container_name: garden-app
+    restart: unless-stopped
+    networks:
+      - red_nginx
+
+networks:
+  red_datos:
+    external: true
+  red_nginx:
+    external: true

@@ -1,0 +1,101 @@
+.plant-container-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  //border: 1px solid $dark-green2;
+
+  .plant-item-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    //border: 0px transparent;
+    //transition: all 0.5s ease-in-out;
+    padding: 10px;
+
+    // &:hover {
+    //   background-color: $light-green;
+    //   border: 1px solid $dark-green2;
+    // }
+
+    .plant-img-background {
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      filter: brightness(90%);
+      height: 250px;
+      width: 100%;
+      transition: all 1s ease-in-out;
+      border: 2px solid transparent;
+    }
+
+    .plant-item-card {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-left: 100px;
+      padding-right: 100px;
+      opacity: 0;
+      transition: all 1s ease-in-out;
+      //filter: brightness(0%);
+
+      &:hover {
+        opacity: 100;
+        //filter: brightness(100%);
+      }
+
+      .plant-item-card-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: $dark-green2;
+        text-shadow: 2px 2px 2px $light-green;
+      }
+
+      .plant-item-card-icons {
+        display: flex;
+        color: $dark-green2;
+        font-weight: bold;
+
+        .icon-view,
+        .icon-delete,
+        .icon-edit,
+        .icon-clone {
+          cursor: pointer;
+          font-size: 2em;
+          transition: 0.5s ease-in-out;
+          color: $green;
+          padding: 10px;
+
+          &:hover {
+            color: $rose;
+          }
+        }
+
+        .icon-edit {
+          &:hover {
+            color: $rose;
+          }
+        }
+        .icon-delete {
+          &:hover {
+            color: red;
+          }
+        }
+      }
+    }
+
+    .image-blur {
+      border: 2px solid $dark-green;
+      filter: brightness(10%);
+      transition: all 1s ease-in-out;
+
+      .plant-item-card {
+        &:hover {
+          opacity: 100;
+          filter: brightness(100%);
+        }
+      }
+    }
+  }
+}
